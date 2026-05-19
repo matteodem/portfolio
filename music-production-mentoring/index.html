@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Music Production Mentoring | 1:1 Producer Coaching</title>
+  <meta name="description" content="Personalized 1:1 music production mentoring for producers who want to make better beats, finish more songs, improve workflow, arrangement, sound selection, mixing basics, and creative confidence." />
+  <meta name="keywords" content="music production mentoring, music producer coaching, beatmaking mentor, learn music production, producer mentor, trap beat mentoring, EDM production coaching, pop production lessons, music production tutor, 1 on 1 music production lessons" />
+  <meta name="author" content="Matteo" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://matteodem.ch/" />
+
+  <meta property="og:title" content="Music Production Mentoring | 1:1 Producer Coaching" />
+  <meta property="og:description" content="Become a better music producer with personalized 1:1 mentoring, custom exercises, project feedback, and weekly lessons." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://matteodem.ch/" />
+  <meta property="og:image" content="https://matteodem.ch/og-image.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Music Production Mentoring | 1:1 Producer Coaching" />
+  <meta name="twitter:description" content="Personalized 1:1 mentoring to help you make better beats, finish more tracks, and grow as a producer." />
+  <meta name="twitter:image" content="https://matteodem.ch/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Music Production Mentoring by Matteo",
+    "description": "Personalized 1:1 music production mentoring for beatmakers, artists, and producers.",
+    "url": "https://matteodem.ch/",
+    "areaServed": "Worldwide",
+    "serviceType": "Music Production Mentoring",
+    "provider": {
+      "@type": "Person",
+      "name": "Matteo",
+      "jobTitle": "Music Producer Mentor"
+    },
+    "offers": {
+      "@type": "Offer",
+      "name": "3-Month Music Production Mentoring Program",
+      "price": "1500",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070712;
+      --bg-soft: #100d1f;
+      --card: #151225;
+      --card-2: #111827;
+      --text: #fbfbff;
+      --muted: #b8b3cf;
+      --muted-2: #8f8aa8;
+      --primary: #ec4899;
+      --primary-light: #f9a8d4;
+      --accent: #facc15;
+      --violet: #8b5cf6;
+      --border: rgba(255, 255, 255, 0.11);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      --radius: 22px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(236, 72, 153, 0.26), transparent 34%),
+        radial-gradient(circle at 88% 4%, rgba(250, 204, 21, 0.14), transparent 30%),
+        radial-gradient(circle at 48% 28%, rgba(139, 92, 246, 0.16), transparent 34%),
+        linear-gradient(180deg, #070712 0%, #100d1f 48%, #070712 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 7, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.32);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 3px solid rgba(255,255,255,0.85);
+      border-left: 0;
+      border-bottom: 0;
+      border-radius: 50%;
+      right: 7px;
+      top: 8px;
+      transform: rotate(18deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--primary), #be185d);
+      color: white;
+      box-shadow: 0 18px 45px rgba(236, 72, 153, 0.32);
+    }
+
+    .button-secondary {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 88px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(249, 168, 212, 0.34);
+      border-radius: 999px;
+      background: rgba(236, 72, 153, 0.13);
+      color: var(--primary-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(2.8rem, 7vw, 5.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 8%, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted-2);
+      font-size: 0.94rem;
+    }
+
+    .trust-row span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)),
+        var(--card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -120px -120px auto auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.16);
+      filter: blur(10px);
+    }
+
+    .program-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    .program-card h2 {
+      font-size: 1.8rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .price strong {
+      font-size: 3rem;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .price span {
+      color: var(--muted);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .check {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    section {
+      padding: 74px 0;
+    }
+
+    .section-heading {
+      max-width: 740px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(21, 18, 37, 0.76);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h3 {
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin-top: 12px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+    }
+
+    .step-number {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: rgba(236, 72, 153, 0.18);
+      color: var(--primary-light);
+      font-weight: 900;
+    }
+
+    .highlight {
+      border-color: rgba(249, 168, 212, 0.35);
+      background:
+        linear-gradient(135deg, rgba(236, 72, 153, 0.18), rgba(250, 204, 21, 0.08)),
+        rgba(21, 18, 37, 0.9);
+    }
+
+    .cta {
+      padding: 58px;
+      border: 1px solid rgba(249, 168, 212, 0.32);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(236, 72, 153, 0.3), transparent 38%),
+        linear-gradient(135deg, rgba(21, 18, 37, 0.98), rgba(17, 24, 39, 0.92));
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .faq {
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(21, 18, 37, 0.72);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      color: var(--muted-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      .cta {
+        padding: 34px 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .price strong {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#" class="logo" aria-label="Music Production Mentoring home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Producer Mentoring</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#program">Program</a>
+        <a href="#outcomes">Outcomes</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://calendly.com/matteo-matteodem/30min" class="button button-secondary">Book Free Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">1:1 Music Production Mentoring</div>
+          <h1>Make better music with a clear <span class="gradient-text">producer growth system</span>.</h1>
+          <p>
+            Personalized coaching for music producers who want to improve their beats, finish more songs,
+            build stronger creative habits, and get direct feedback instead of guessing what to fix next.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://calendly.com/matteo-matteodem/30min" class="button button-primary">Book Free Lesson</a>
+            <a href="#program" class="button button-secondary">View Mentoring Program</a>
+          </div>
+
+          <div class="trust-row" aria-label="Program highlights">
+            <span>Weekly 1:1 lessons</span>
+            <span>Track feedback</span>
+            <span>Custom exercises</span>
+            <span>Trap, EDM, pop &amp; more</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" id="program" aria-label="Mentoring program summary">
+          <div class="program-card">
+            <h2>3-Month Music Production Program</h2>
+            <p style="color: var(--muted);">
+              A focused coaching package designed to help you improve your sound, workflow, arrangement,
+              creative confidence, and ability to finish music consistently.
+            </p>
+
+            <div class="price">
+              <strong>$600</strong>
+              <span>/ 3 months</span>
+            </div>
+
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>Weekly 60-minute 1:1 production lesson</span></li>
+              <li><span class="check">✓</span><span>Personal roadmap based on your music and goals</span></li>
+              <li><span class="check">✓</span><span>Detailed feedback on beats, loops, drops, hooks, and arrangements</span></li>
+              <li><span class="check">✓</span><span>Custom exercises for melodies, drums, sound selection, and finishing</span></li>
+              <li><span class="check">✓</span><span>Workflow, creativity, basic mixing, branding, and release guidance</span></li>
+            </ul>
+
+            <a href="https://calendly.com/matteo-matteodem/30min" class="button button-primary" style="width: 100%;">
+              Book Free Lesson
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="outcomes">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Improve the parts of production that actually move your music forward.</h2>
+          <p>
+            This music production mentoring program focuses on practical skills: making stronger ideas,
+            finishing more tracks, building taste, improving workflow, and understanding why your music does or does not work yet.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Better beats and songs</h3>
+            <p>
+              Improve melodies, chord progressions, drum patterns, basslines, hooks, drops, transitions,
+              energy, structure, and the overall emotional impact of your music.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Cleaner workflow</h3>
+            <p>
+              Stop wasting hours stuck in loops. Learn practical systems for starting ideas, arranging tracks,
+              finishing drafts, organizing sounds, and building repeatable creative habits.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Direct track feedback</h3>
+            <p>
+              Get honest, specific feedback on your music so you know exactly what to improve:
+              sound selection, arrangement, mix balance, groove, simplicity, complexity, and polish.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <div class="card highlight">
+          <h2 style="font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -0.06em; margin-bottom: 14px;">
+            This is for producers who want feedback, structure, and momentum.
+          </h2>
+          <p>
+            Many producers spend months collecting plugins, watching tutorials, and starting unfinished loops.
+            Mentoring gives you a clear path: what to practice, what to fix, what to finish, and how to make your next track better.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>You will get help with:</h3>
+          <ul>
+            <li>Making better trap, EDM, pop, melodic, or electronic productions</li>
+            <li>Improving melodies, drums, bass, arrangement, and energy flow</li>
+            <li>Choosing sounds that fit your genre and artistic direction</li>
+            <li>Finishing more ideas instead of abandoning loops</li>
+            <li>Understanding basic mixing decisions without overcomplicating them</li>
+            <li>Building a realistic producer routine, release plan, and creative identity</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-heading">
+          <h2>How the mentoring works</h2>
+          <p>
+            A simple weekly structure that helps you create consistently and improve with every session.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card step">
+            <div class="step-number">1</div>
+            <div>
+              <h3>Free first lesson</h3>
+              <p>
+                We review your goals, current music, DAW workflow, favorite artists, and biggest blockers.
+                You leave with clear next steps, even before joining the full program.
+              </p>
+            </div>
+          </article>
+
+          <article class="card step">
+            <div class="step-number">2</div>
+            <div>
+              <h3>Personal producer roadmap</h3>
+              <p>
+                You get a practical plan with weekly priorities, listening references, production exercises,
+                track goals, and focused areas to improve.
+              </p>
+            </div>
+          </article>
+
+          <article class="card step">
+            <div class="step-number">3</div>
+            <div>
+              <h3>Weekly feedback and creation</h3>
+              <p>
+                Each week we review your music, solve creative problems, improve your workflow,
+                and turn vague advice into concrete production tasks.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to make music with more direction?</h2>
+          <p>
+            Book a free lesson and get personalized feedback on your current music, your producer goals,
+            and the fastest next steps to improve your sound.
+          </p>
+          <a href="https://calendly.com/matteo-matteodem/30min" class="button button-primary">Book Free Lesson</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Frequently asked questions</h2>
+          <p>
+            Clear answers before you book your free lesson.
+          </p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Do I need to be an advanced producer before joining?</summary>
+            <p>
+              No. The program can be adapted to beginners and intermediate producers. The most important requirement
+              is that you are willing to create, practice, and send music for feedback consistently.
+            </p>
+          </details>
+
+          <details>
+            <summary>Which DAWs or genres can we work with?</summary>
+            <p>
+              The mentoring can work with most popular DAWs because the core principles transfer across tools:
+              arrangement, sound choice, rhythm, melody, structure, workflow, and creative decision-making.
+              Genre focus can include trap, EDM, pop, melodic beats, electronic music, and related styles.
+            </p>
+          </details>
+
+          <details>
+            <summary>What happens in the free lesson?</summary>
+            <p>
+              We discuss your goals, listen to or review your current music, identify your biggest bottlenecks,
+              and map out what you should practice next. The goal is to give you immediate value and see whether the program fits.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can you help me finish songs instead of only making loops?</summary>
+            <p>
+              Yes. Finishing is one of the main focus areas. We can work on arrangement, energy, transitions,
+              decision-making, deadlines, and simple systems that help you turn ideas into complete tracks.
+            </p>
+          </details>
+
+          <details>
+            <summary>Will we cover mixing and mastering?</summary>
+            <p>
+              We can cover practical mixing basics such as volume balance, EQ, compression, stereo width, effects,
+              reference listening, and avoiding overprocessing. The main goal is to make your productions sound clearer and more intentional.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Music Production Mentoring by Matteo. All rights reserved.</p>
+      <p><a href="mailto:matteo@matteodem.ch">matteo@matteodem.ch</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

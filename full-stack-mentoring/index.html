@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Full Stack Developer Mentoring | 1:1 Web Development Coaching</title>
+  <meta name="description" content="Personalized 1:1 full stack developer mentoring for aspiring web developers. Learn frontend, backend, databases, APIs, projects, code quality, and career-ready skills in a focused 3-month coaching program." />
+  <meta name="keywords" content="full stack developer mentoring, web development coaching, learn full stack development, frontend mentoring, backend mentoring, JavaScript mentor, React mentor, Node mentor, web developer tutor, coding mentor" />
+  <meta name="author" content="Matteo" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://matteodem.ch/" />
+
+  <meta property="og:title" content="Full Stack Developer Mentoring | 1:1 Web Development Coaching" />
+  <meta property="og:description" content="Become a better full stack developer with personalized 1:1 mentoring, custom exercises, real project guidance, and weekly lessons." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://matteodem.ch/" />
+  <meta property="og:image" content="https://matteodem.ch/og-image.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Full Stack Developer Mentoring | 1:1 Web Development Coaching" />
+  <meta name="twitter:description" content="Personalized 1:1 mentoring to help you become a confident full stack web developer." />
+  <meta name="twitter:image" content="https://matteodem.ch/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Full Stack Developer Mentoring by Matteo",
+    "description": "Personalized 1:1 full stack developer mentoring for aspiring web developers.",
+    "url": "https://matteodem.ch/",
+    "areaServed": "Worldwide",
+    "serviceType": "Full Stack Web Development Mentoring",
+    "provider": {
+      "@type": "Person",
+      "name": "Matteo",
+      "jobTitle": "Senior Full Stack Developer"
+    },
+    "offers": {
+      "@type": "Offer",
+      "name": "3-Month Full Stack Mentoring Program",
+      "price": "1500",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-soft: #0d1220;
+      --card: #121827;
+      --card-2: #0f172a;
+      --text: #f8fafc;
+      --muted: #a8b3cf;
+      --muted-2: #7f8aa6;
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --accent: #22d3ee;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.24), transparent 35%),
+        radial-gradient(circle at 90% 0%, rgba(34, 211, 238, 0.14), transparent 32%),
+        linear-gradient(180deg, #070a12 0%, #0b1020 45%, #070a12 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 10, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--primary), #5b21b6);
+      color: white;
+      box-shadow: 0 18px 45px rgba(124, 58, 237, 0.35);
+    }
+
+    .button-secondary {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 88px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.12);
+      color: var(--primary-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(2.8rem, 7vw, 5.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 10%, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted-2);
+      font-size: 0.94rem;
+    }
+
+    .trust-row span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)),
+        var(--card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -120px -120px auto auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      filter: blur(10px);
+    }
+
+    .program-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    .program-card h2 {
+      font-size: 1.8rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .price strong {
+      font-size: 3rem;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .price span {
+      color: var(--muted);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .check {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    section {
+      padding: 74px 0;
+    }
+
+    .section-heading {
+      max-width: 740px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(18, 24, 39, 0.74);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .card h3 {
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin-top: 12px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+    }
+
+    .step-number {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: rgba(124, 58, 237, 0.18);
+      color: var(--primary-light);
+      font-weight: 900;
+    }
+
+    .highlight {
+      border-color: rgba(167, 139, 250, 0.35);
+      background:
+        linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(34, 211, 238, 0.08)),
+        rgba(18, 24, 39, 0.88);
+    }
+
+    .cta {
+      padding: 58px;
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(124, 58, 237, 0.32), transparent 38%),
+        linear-gradient(135deg, rgba(18, 24, 39, 0.98), rgba(15, 23, 42, 0.92));
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .faq {
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(18, 24, 39, 0.7);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      color: var(--muted-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      .cta {
+        padding: 34px 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .price strong {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#" class="logo" aria-label="Full Stack Mentoring home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Full Stack Mentoring</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#program">Program</a>
+        <a href="#outcomes">Outcomes</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://calendly.com/matteo-matteodem/30min" class="button button-secondary">Book Free Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">1:1 Full Stack Developer Mentoring</div>
+          <h1>Become a confident <span class="gradient-text">full stack web developer</span> faster.</h1>
+          <p>
+            Personalized coaching for aspiring developers who want a clear path, real feedback, custom exercises,
+            and practical project guidance instead of getting stuck in endless tutorials.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://calendly.com/matteo-matteodem/30min" class="button button-primary">Book Free Lesson</a>
+            <a href="#program" class="button button-secondary">View Mentoring Program</a>
+          </div>
+
+          <div class="trust-row" aria-label="Program highlights">
+            <span>Weekly 1:1 lessons</span>
+            <span>Custom exercises</span>
+            <span>Project-based learning</span>
+            <span>Frontend + backend</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" id="program" aria-label="Mentoring program summary">
+          <div class="program-card">
+            <h2>3-Month Mentoring Program</h2>
+            <p style="color: var(--muted);">
+              A focused coaching package designed to help you build real full stack skills with structure,
+              accountability, and personal feedback.
+            </p>
+
+            <div class="price">
+              <strong>$1,000</strong>
+              <span>/ 3 months</span>
+            </div>
+
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>Weekly 60-minute 1:1 mentoring session</span></li>
+              <li><span class="check">✓</span><span>Personal learning roadmap based on your current level</span></li>
+              <li><span class="check">✓</span><span>Custom coding exercises and project tasks</span></li>
+              <li><span class="check">✓</span><span>Code reviews, Q&amp;A, debugging help, and career guidance</span></li>
+              <li><span class="check">✓</span><span>Build stronger frontend, backend, database, and API skills</span></li>
+            </ul>
+
+            <a href="https://calendly.com/matteo-matteodem/30min" class="button button-primary" style="width: 100%;">
+              Book Free Lesson
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="outcomes">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Learn the skills tutorials usually leave disconnected.</h2>
+          <p>
+            This full stack mentoring program is built around real-world developer skills: understanding the stack,
+            writing maintainable code, shipping projects, and knowing what to practice next.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Frontend confidence</h3>
+            <p>
+              Improve your HTML, CSS, JavaScript, component architecture, responsive layouts, state management,
+              UI thinking, and frontend debugging workflow.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Backend fundamentals</h3>
+            <p>
+              Learn how APIs, authentication, validation, databases, server-side structure, and clean backend logic
+              work together in real applications.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Real project guidance</h3>
+            <p>
+              Build portfolio-ready projects with feedback on structure, features, UX, database design, deployment,
+              and code quality.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <div class="card highlight">
+          <h2 style="font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -0.06em; margin-bottom: 14px;">
+            This is for you if you want direction, not random advice.
+          </h2>
+          <p>
+            Many beginner and intermediate developers lose months jumping between courses, frameworks, and half-finished
+            projects. Mentoring gives you a direct path: what to learn, what to build, what to fix, and what to ignore for now.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>You will get help with:</h3>
+          <ul>
+            <li>Choosing the right full stack learning path</li>
+            <li>Building projects that prove your skills</li>
+            <li>Understanding frontend and backend architecture</li>
+            <li>Fixing bugs and learning how to debug independently</li>
+            <li>Improving code readability, structure, and maintainability</li>
+            <li>Preparing for junior developer roles, freelance work, or personal projects</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-heading">
+          <h2>How the mentoring works</h2>
+          <p>
+            A simple weekly structure that keeps you moving forward without overwhelming you.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card step">
+            <div class="step-number">1</div>
+            <div>
+              <h3>Free first lesson</h3>
+              <p>
+                We review your goals, current skill level, project ideas, and biggest blockers. You leave with useful direction,
+                even before joining the full program.
+              </p>
+            </div>
+          </article>
+
+          <article class="card step">
+            <div class="step-number">2</div>
+            <div>
+              <h3>Personal roadmap</h3>
+              <p>
+                You get a practical learning plan with weekly priorities, project tasks, exercises, and clear next steps.
+              </p>
+            </div>
+          </article>
+
+          <article class="card step">
+            <div class="step-number">3</div>
+            <div>
+              <h3>Weekly improvement</h3>
+              <p>
+                Every week we review your progress, solve problems, improve your code, and adjust the plan based on what you need most.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to stop learning alone?</h2>
+          <p>
+            Book a free lesson and get personalized feedback on your current level, your learning path,
+            and the fastest next steps toward becoming a stronger full stack developer.
+          </p>
+          <a href="https://calendly.com/matteo-matteodem/30min" class="button button-primary">Book Free Lesson</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Frequently asked questions</h2>
+          <p>
+            Clear answers before you book your free lesson.
+          </p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Do I need coding experience before joining?</summary>
+            <p>
+              You do not need to be advanced, but you should be willing to practice consistently between lessons.
+              The program can be adapted for beginners and early intermediate developers.
+            </p>
+          </details>
+
+          <details>
+            <summary>What technologies will we use?</summary>
+            <p>
+              The exact stack depends on your goals. Common focus areas include HTML, CSS, JavaScript, TypeScript,
+              React or similar frontend frameworks, APIs, backend fundamentals, databases, authentication, and deployment.
+            </p>
+          </details>
+
+          <details>
+            <summary>What happens in the free lesson?</summary>
+            <p>
+              We look at where you are now, what you want to achieve, what is blocking you, and what your next learning steps should be.
+              The goal is to give you immediate value and see whether the mentoring program is a good fit.
+            </p>
+          </details>
+
+          <details>
+            <summary>Is the 3-month program worth it if I can learn for free online?</summary>
+            <p>
+              Free resources are useful, but they rarely give you personal feedback, accountability, custom exercises,
+              and a clear path based on your current level. Mentoring is designed to reduce wasted time and help you progress faster.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can mentoring help me build a portfolio project?</summary>
+            <p>
+              Yes. A strong portfolio project is one of the best ways to prove your skills. We can plan, build, review,
+              and improve a project that demonstrates real full stack development ability.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Full Stack Developer Mentoring by Matteo. All rights reserved.</p>
+      <p><a href="mailto:matteo@matteodem.ch">matteo@matteodem.ch</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

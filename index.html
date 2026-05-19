@@ -1,215 +1,663 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matteo Demicheli | Full Stack Developer Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.17.0/devicon.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net">
-    <style>
-        [x-cloak] { display: none !important; }
-        .gradient-text { background: linear-gradient(90deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .tech-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>1:1 Mentoring & Coaching | Full Stack, Music Production & Chess</title>
+  <meta name="description" content="Personalized 1:1 mentoring and coaching programs by Matteo. Choose from full stack developer mentoring, music production mentoring, or beginner chess coaching with weekly lessons and custom exercises." />
+  <meta name="keywords" content="1 on 1 mentoring, online coaching, full stack developer mentoring, music production mentoring, beginner chess coaching, web development coaching, producer coaching, chess lessons for beginners" />
+  <meta name="author" content="Matteo" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://matteodem.ch/" />
+
+  <meta property="og:title" content="1:1 Mentoring & Coaching | Full Stack, Music Production & Chess" />
+  <meta property="og:description" content="Choose your personalized mentoring path: full stack development, music production, or beginner chess coaching." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://matteodem.ch/" />
+  <meta property="og:image" content="https://matteodem.ch/og-image.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="1:1 Mentoring & Coaching | Full Stack, Music Production & Chess" />
+  <meta name="twitter:description" content="Personalized 1:1 mentoring for developers, producers, and beginner chess players." />
+  <meta name="twitter:image" content="https://matteodem.ch/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "1:1 Mentoring and Coaching by Matteo",
+    "description": "Personalized 1:1 mentoring and coaching for full stack web development, music production, and beginner chess.",
+    "url": "https://matteodem.ch/",
+    "areaServed": "Worldwide",
+    "provider": {
+      "@type": "Person",
+      "name": "Matteo",
+      "jobTitle": "Mentor and Coach"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Mentoring Programs",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Full Stack Developer Mentoring",
+          "url": "https://matteodem.ch/full-stack-mentoring/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Music Production Mentoring",
+          "url": "https://matteodem.ch/music-production-mentoring/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Beginner Chess Coaching",
+          "url": "https://matteodem.ch/chess-beginner-coaching/"
+        }
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-soft: #0d1220;
+      --card: #121827;
+      --card-2: #0f172a;
+      --text: #f8fafc;
+      --muted: #a8b3cf;
+      --muted-2: #7f8aa6;
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --pink: #ec4899;
+      --gold: #f59e0b;
+      --accent: #22d3ee;
+      --green: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.24), transparent 35%),
+        radial-gradient(circle at 90% 0%, rgba(34, 211, 238, 0.14), transparent 32%),
+        radial-gradient(circle at 50% 35%, rgba(236, 72, 153, 0.12), transparent 32%),
+        radial-gradient(circle at 80% 72%, rgba(245, 158, 11, 0.12), transparent 28%),
+        linear-gradient(180deg, #070a12 0%, #0b1020 45%, #070a12 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 10, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent), var(--pink));
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--primary), #5b21b6);
+      color: white;
+      box-shadow: 0 18px 45px rgba(124, 58, 237, 0.35);
+    }
+
+    .button-secondary {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 94px 0 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.12);
+      color: var(--primary-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 950px;
+      margin: 0 auto 24px;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 10%, var(--primary-light), var(--accent), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      color: var(--muted-2);
+      font-size: 0.94rem;
+    }
+
+    .trust-row span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+    }
+
+    section {
+      padding: 74px 0;
+    }
+
+    .section-heading {
+      max-width: 740px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .program-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)),
+        rgba(18, 24, 39, 0.76);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .program-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .program-card::before {
+      content: "";
+      position: absolute;
+      inset: -95px -95px auto auto;
+      width: 210px;
+      height: 210px;
+      border-radius: 999px;
+      opacity: 0.22;
+      filter: blur(10px);
+    }
+
+    .program-card.developer::before {
+      background: var(--accent);
+    }
+
+    .program-card.music::before {
+      background: var(--pink);
+    }
+
+    .program-card.chess::before {
+      background: var(--gold);
+    }
+
+    .program-icon {
+      position: relative;
+      z-index: 1;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 17px;
+      font-size: 1.7rem;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid var(--border);
+    }
+
+    .program-card h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      margin-bottom: 12px;
+    }
+
+    .program-card p {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .program-card ul {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .program-card li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .check {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .program-card .button {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .proof {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(18, 24, 39, 0.74);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .card h2,
+    .card h3 {
+      letter-spacing: -0.045em;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin-top: 12px;
+    }
+
+    .highlight {
+      border-color: rgba(167, 139, 250, 0.35);
+      background:
+        linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(34, 211, 238, 0.08)),
+        rgba(18, 24, 39, 0.88);
+    }
+
+    .cta {
+      padding: 58px;
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(124, 58, 237, 0.32), transparent 38%),
+        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.18), transparent 32%),
+        linear-gradient(135deg, rgba(18, 24, 39, 0.98), rgba(15, 23, 42, 0.92));
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      color: var(--muted-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3,
+      .proof {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      .cta {
+        padding: 34px 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans leading-normal scroll-smooth">
 
-    <!-- Header / Nav -->
-    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <span class="text-xl font-bold tracking-tight text-slate-800 underline decoration-indigo-500 decoration-4 underline-offset-4">Matteo Demicheli</span>
-            <div class="space-x-8 hidden md:flex font-medium text-slate-600 text-sm">
-                <a href="#about" class="hover:text-indigo-600 transition">Über mich</a>
-                <a href="#stack" class="hover:text-indigo-600 transition">Tech-Stack</a>
-                <a href="#reviews" class="hover:text-indigo-600 transition">Reviews</a>
-                <a href="#contact" class="hover:text-indigo-600 transition">Kontakt</a>
-            </div>
-        </div>
-    </nav>
+<body>
+  <header class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="/" class="logo" aria-label="Mentoring home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Mentoring by Matteo</span>
+      </a>
 
-    <!-- Hero Section -->
-    <section class="py-24 px-4 bg-white">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="inline-flex items-center space-x-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-1 mb-6">
-                <div class="flex text-yellow-400 text-xs">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                </div>
-                <span class="text-xs font-semibold text-indigo-900 uppercase tracking-wider">5.0 / 5.0 Rating auf Codementor.io</span>
-            </div>
-            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-                Full Stack <span class="gradient-text italic font-serif">Engineer</span>
-            </h1>
-            <p class="text-xl text-slate-500 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Ich bin <span class="text-slate-900 font-bold">Matteo Demicheli</span>. Mit 10 Jahren Erfahrung verwandle ich komplexe Anforderungen in elegante, testbare Software.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#contact" class="bg-slate-900 text-white px-8 py-4 rounded-full font-bold hover:bg-indigo-600 transition shadow-lg flex items-center justify-center gap-3">
-                    <i class="fas fa-paper-plane text-sm"></i> Projekt anfragen
-                </a>
-                <a href="https://www.codementor.io/@matteodemicheli" target="_blank" class="bg-white border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-full font-bold hover:border-indigo-600 hover:text-indigo-600 transition flex items-center justify-center gap-3">
-                    <i class="fas fa-graduation-cap"></i> Codementor Profil
-                </a>
-            </div>
-        </div>
-    </section>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#programs">Programs</a>
+        <a href="#approach">Approach</a>
+        <a href="#start">Start</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Tech-Stack Matrix -->
-    <section id="stack" class="py-20 px-4 bg-slate-50 border-y border-slate-200">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold mb-4">Tech-Stack Matrix</h2>
-                <p class="text-slate-500 max-w-xl mx-auto italic">Expertise in modernen Frontend-Frameworks und robusten PHP-Backends.</p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Frontend -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 tech-card">
-                    <h3 class="font-bold text-indigo-600 text-sm uppercase tracking-widest mb-6">Frontend</h3>
-                    <ul class="space-y-4 text-slate-700">
-                        <li class="flex items-center gap-3"><i class="devicon-react-original colored text-xl"></i> React / Next.js</li>
-                        <li class="flex items-center gap-3"><i class="devicon-vuejs-plain colored text-xl"></i> Vue.js 3 / Nuxt</li>
-                        <li class="flex items-center gap-3"><i class="devicon-svelte-plain colored text-xl"></i> Svelte / SvelteKit</li>
-                        <li class="flex items-center gap-3"><i class="devicon-tailwindcss-plain colored text-xl"></i> Tailwind CSS</li>
-                    </ul>
-                </div>
-
-                <!-- Backend -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 tech-card">
-                    <h3 class="font-bold text-indigo-600 text-sm uppercase tracking-widest mb-6">Backend</h3>
-                    <ul class="space-y-4 text-slate-700">
-                        <li class="flex items-center gap-3"><i class="devicon-php-plain colored text-xl"></i> PHP 8.x</li>
-                        <li class="flex items-center gap-3"><i class="devicon-symfony-original text-xl"></i> Symfony</li>
-                        <li class="flex items-center gap-3"><i class="devicon-laravel-original colored text-xl"></i> Laravel</li>
-                        <li class="flex items-center gap-3"><i class="devicon-mysql-plain colored text-xl"></i> MySQL / SQLite / MongoDB</li>
-                    </ul>
-                </div>
-
-                <!-- Tools & DevOps -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 tech-card">
-                    <h3 class="font-bold text-indigo-600 text-sm uppercase tracking-widest mb-6">Infrastruktur</h3>
-                    <ul class="space-y-4 text-slate-700">
-                        <li class="flex items-center gap-3"><i class="devicon-docker-plain colored text-xl"></i> Docker / Compose</li>
-                        <li class="flex items-center gap-3"><i class="devicon-bitbucket-original colored text-xl"></i> Bitbucket Pipelines</li>
-                        <li class="flex items-center gap-3"><i class="devicon-nginx-original colored text-xl"></i> Nginx / Apache</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-project-diagram text-indigo-400"></i> Microservices</li>
-                    </ul>
-                </div>
-
-                <!-- Quality Assurance -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 tech-card">
-                    <h3 class="font-bold text-indigo-600 text-sm uppercase tracking-widest mb-6">Qualität</h3>
-                    <ul class="space-y-4 text-slate-700">
-                        <li class="flex items-center gap-3"><i class="devicon-jest-plain colored text-xl"></i> Jest / Vitest</li>
-                        <li class="flex items-center gap-3"><i class="devicon-php-plain text-xl"></i> PHPUnit</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-shield-alt text-emerald-500"></i> PHPStan / Static Analysis</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-vials text-indigo-400"></i> E2E (Cypress)</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 px-4 bg-white">
-        <div class="max-w-4xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div class="text-slate-700">
-                    <h2 class="text-3xl font-bold mb-6 text-slate-900 underline decoration-indigo-200 underline-offset-8">Über meine Arbeit</h2>
-                    <p class="text-lg leading-relaxed mb-6">
-                        In den letzten 10 Jahren habe ich gelernt, dass guter Code nicht nur funktioniert, sondern gelesen und gewartet werden will. Mein Fokus liegt auf <b>wiederverwendbarem, testbarem, funktionalem und elegantem Code</b>.
-                    </p>
-                    <div class="flex gap-4">
-                        <a href="https://github.com/matteodem" target="_blank" class="text-slate-400 hover:text-slate-900 transition text-2xl"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/matteodem/" target="_blank" class="text-slate-400 hover:text-indigo-600 transition text-2xl"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://stackoverflow.com/users/1326808/matteo-demicheli" target="_blank" class="text-slate-400 hover:text-orange-500 transition text-2xl"><i class="fab fa-stack-overflow"></i></a>
-                    </div>
-                </div>
-                <div class="bg-slate-900 p-1 rounded-2xl shadow-2xl rotate-2">
-                    <div class="bg-slate-800 rounded-xl p-8 font-mono text-sm leading-relaxed text-indigo-300">
-                        <p><span class="text-pink-400">const</span> dev = {</p>
-                        <p class="ml-4">name: <span class="text-emerald-400">'Matteo Demicheli'</span>,</p>
-                        <p class="ml-4">xp: <span class="text-emerald-400">'10y+'</span>,</p>
-                        <p class="ml-4">passion: [<span class="text-emerald-400">'elegant_code'</span>, <span class="text-emerald-400">'scalability'</span>],</p>
-                        <p class="ml-4">status: <span class="text-emerald-400">'available_for_work'</span></p>
-                        <p>};</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Reviews Carousel -->
-    <section id="reviews" class="py-24 px-4 bg-indigo-900 text-white">
-        <div class="max-w-4xl mx-auto" x-data="{ active: 0, reviews: [
-            { text: 'Der Mentor war ausgezeichnet. Er hat Konzepte im Handumdrehen erklärt, und wir haben mein Ziel in kürzerer Zeit erreicht, als ich erwartet hatte. Ausserdem hat er mir den Einstieg in Frontend / Typescript so erleichtert, dass ich nun selbstständig weitermachen kann. Vielen Dank dafür!', author: 'Eivind Slåttedal Antonsen' },
-            { text: 'Matteo war absolut aussergewöhnlich! Sein Wissen über React und Unit-Testing ist unübertroffen!', author: 'Ivan'},
-            { text: 'Matteo war grossartig, er hat mein Problem sehr schnell verstanden und mir superschnell eine Lösung angeboten. Problem gelöst und neue Lösung gelernt. Danke!', author: 'Jorge Perestrelo' }
-        ]}">
-            <div class="text-center mb-12">
-                <div class="inline-block bg-indigo-500/30 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-tighter mb-4 italic">Codementor Feedback</div>
-                <h2 class="text-3xl font-bold">Was Kunden sagen</h2>
-            </div>
-            
-            <div class="relative min-h-[220px] flex items-center justify-center">
-                <template x-for="(review, index) in reviews" :key="index">
-                    <div x-show="active === index" x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 scale-95" class="text-center max-w-2xl">
-                        <p class="text-2xl md:text-3xl font-light mb-8 italic">"<span x-text="review.text"></span>"</p>
-                        <div>
-                            <span class="block font-bold text-indigo-300" x-text="review.author"></span>
-                            <span class="text-sm text-indigo-400/80" x-text="review.role"></span>
-                        </div>
-                    </div>
-                </template>
-
-                <div class="absolute w-full flex justify-between px-2">
-                    <button @click="active = active === 0 ? reviews.length - 1 : active - 1" class="text-indigo-300 hover:text-white transition"><i class="fas fa-chevron-left fa-2x"></i></button>
-                    <button @click="active = active === reviews.length - 1 ? 0 : active + 1" class="text-indigo-300 hover:text-white transition"><i class="fas fa-chevron-right fa-2x"></i></button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact & Socials -->
-    <section id="contact" class="py-24 px-4 bg-white">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-4xl font-bold mb-12">Kontakt aufnehmen</h2>
-            
-            <div class="grid md:grid-cols-2 gap-8 mb-16">
-                <a href="mailto:matteo@matteodem.ch" class="flex flex-col items-center p-10 bg-slate-50 rounded-3xl border border-slate-100 hover:border-indigo-500 transition group shadow-sm">
-                    <i class="fas fa-envelope text-3xl text-indigo-600 mb-4"></i>
-                    <span class="text-xs text-slate-400 uppercase font-bold tracking-widest mb-1">E-Mail</span>
-                    <span class="text-lg font-bold">matteo@matteodem.ch</span>
-                </a>
-                <a href="tel:+41794385508" class="flex flex-col items-center p-10 bg-slate-50 rounded-3xl border border-slate-200 hover:border-indigo-500 transition group shadow-sm">
-                    <i class="fas fa-phone text-3xl text-indigo-600 mb-4"></i>
-                    <span class="text-xs text-slate-400 uppercase font-bold tracking-widest mb-1">Telefon</span>
-                    <span class="text-lg font-bold">+41 79 438 55 08</span>
-                </a>
-            </div>
-
-            <div class="flex justify-center gap-8">
-                <a href="https://github.com/matteodem" target="_blank" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition font-medium">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/matteodem/" target="_blank" class="flex items-center gap-2 text-slate-600 hover:text-indigo-600 transition font-medium">
-                    <i class="fab fa-linkedin"></i> LinkedIn
-                </a>
-                <a href="https://stackoverflow.com/users/1326808/matteo-demicheli" target="_blank" class="flex items-center gap-2 text-slate-600 hover:text-orange-500 transition font-medium">
-                    <i class="fab fa-stack-overflow"></i> StackOverflow
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-12 border-t border-slate-100 text-center bg-slate-50">
-        <p class="text-slate-400 text-sm">
-            &copy; 2026 Matteo Demicheli. Built with passion & clean code.
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Personalized 1:1 mentoring and coaching</div>
+        <h1>Choose the path you want to <span class="gradient-text">improve faster</span>.</h1>
+        <p>
+          Practical coaching for ambitious learners who want structure, feedback, custom exercises,
+          and a clear next step instead of trying to figure everything out alone.
         </p>
-    </footer>
 
+        <div class="hero-actions">
+          <a href="#programs" class="button button-primary">View Mentoring Programs</a>
+          <a href="https://calendly.com/matteo-matteodem/30min" class="button button-secondary">Book Free Lesson</a>
+        </div>
+
+        <div class="trust-row" aria-label="Mentoring highlights">
+          <span>Weekly 1:1 lessons</span>
+          <span>Personalized roadmaps</span>
+          <span>Custom exercises</span>
+          <span>Beginner-friendly feedback</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="container">
+        <div class="section-heading center">
+          <h2>Three focused coaching paths</h2>
+          <p>
+            Pick the area you want to improve in. Each program has its own landing page,
+            clear outcomes, and a free first lesson booking link.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="program-card developer">
+            <div class="program-icon" aria-hidden="true">💻</div>
+            <h3>Full Stack Developer Mentoring</h3>
+            <p>
+              Become a stronger web developer with clear guidance across frontend, backend,
+              APIs, databases, projects, debugging, and code quality.
+            </p>
+            <ul>
+              <li><span class="check">✓</span><span>Frontend and backend fundamentals</span></li>
+              <li><span class="check">✓</span><span>Project-based learning</span></li>
+              <li><span class="check">✓</span><span>Code reviews and custom exercises</span></li>
+            </ul>
+            <a href="/full-stack-mentoring/" class="button button-primary">Open Full Stack Page</a>
+          </article>
+
+          <article class="program-card music">
+            <div class="program-icon" aria-hidden="true">🎧</div>
+            <h3>Music Production Mentoring</h3>
+            <p>
+              Make better beats and songs with direct feedback on melodies, drums,
+              arrangement, sound selection, workflow, and finishing tracks.
+            </p>
+            <ul>
+              <li><span class="check">✓</span><span>Track feedback and creative direction</span></li>
+              <li><span class="check">✓</span><span>Beatmaking and arrangement practice</span></li>
+              <li><span class="check">✓</span><span>Workflow and finishing systems</span></li>
+            </ul>
+            <a href="/music-production-mentoring/" class="button button-primary">Open Producer Page</a>
+          </article>
+
+          <article class="program-card chess">
+            <div class="program-icon" aria-hidden="true">♟️</div>
+            <h3>Beginner Chess Coaching</h3>
+            <p>
+              Improve your chess fundamentals, reduce blunders, build tactical vision,
+              review your games, and follow a practical path toward 1000 rating.
+            </p>
+            <ul>
+              <li><span class="check">✓</span><span>Game reviews and blunder reduction</span></li>
+              <li><span class="check">✓</span><span>Tactics, checkmates, and endgames</span></li>
+              <li><span class="check">✓</span><span>Simple beginner training routine</span></li>
+            </ul>
+            <a href="/chess-beginner-coaching/" class="button button-primary">Open Chess Page</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="container proof">
+        <div class="card highlight">
+          <h2>Mentoring should save you time, not give you more confusion.</h2>
+          <p>
+            The goal is simple: identify where you are now, define what actually matters next,
+            and help you make visible progress through weekly feedback and focused practice.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>What every program includes</h3>
+          <ul>
+            <li>A free first lesson to review your goals and current level</li>
+            <li>A personalized roadmap instead of a generic course path</li>
+            <li>Weekly 60-minute 1:1 sessions</li>
+            <li>Custom exercises based on your strengths and weaknesses</li>
+            <li>Clear next steps after every lesson</li>
+            <li>A 3-month structure for consistency, accountability, and momentum</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="container">
+        <div class="cta">
+          <h2>Start with a free lesson.</h2>
+          <p>
+            Not sure which program fits best? Book a free lesson and get personalized direction
+            based on your goals, current level, and the result you want to achieve.
+          </p>
+          <a href="https://calendly.com/matteo-matteodem/30min" class="button button-primary">Book Free Lesson</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Mentoring by Matteo. All rights reserved.</p>
+      <p><a href="mailto:matteo@matteodem.ch">matteo@matteodem.ch</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
